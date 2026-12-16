@@ -135,11 +135,11 @@ public class ILPProblem {
 		return res;
 	}
 
-	public void addBoundingConstraint(int index, int lower, int upper) {
+	public void addBoundingConstraint(int index, Integer d, Integer e) {
 		// System.out.println("2: Se añade el bounding " + lower + " y " + upper + "
 		// para" + index);
 		//if (lower == 0) {
-			boundingConstraints.put(index, new Bounding(lower, upper));
+			boundingConstraints.put(index, new Bounding(d, e));
 		/*} else {
 			Integer upperBound = upper - lower + 1;
 			boundingConstraints.put(index, new Bounding(0, upperBound));

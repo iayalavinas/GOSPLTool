@@ -1,5 +1,7 @@
 package tra.gspl;
 
+
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -13,25 +15,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
 
-import ilp.gospl.Comparator;
-import ilp.gospl.ILPProblem;
-import ilp.gospl.LinearConstraint;
-import ilp.gospl.Term;
-import istar.gospl.Actor;
-import istar.gospl.Agent;
-import istar.gospl.Contribution;
-import istar.gospl.Dependency;
-import istar.gospl.GoalTaskElement;
-import istar.gospl.IStarEntity;
-import istar.gospl.IStarModel;
-import istar.gospl.IntentionalElement;
-import istar.gospl.Refinement;
+import ilp.gospl.*;
+import istar.gospl.*;
+
+
 
 public class IStarModelTranslator {
 
 	private ILPProblem problem;
 	private IStarModel model;
-	private Double bigM = 1000000000000000d;
+	private Double bigM = 100000d;
 
 	public IStarModelTranslator(ILPProblem p, IStarModel m) {
 		problem = p;
@@ -47,7 +40,7 @@ public class IStarModelTranslator {
 			Integer id = problem.getIndex(actor.getId());
 			problem.addBoundingConstraint(id, 0, 100);
 			// refinements
-			addRefinements(actor);
+			addRefinementsBigM(actor);
 			// contributions
 			addContributions(actor);
 			// actor constraint
@@ -61,117 +54,131 @@ public class IStarModelTranslator {
 		addDependencies(model);
 	}
 
-	private void addRefinements(Actor act) {
+	// El or refinement se comporta como una restricción de máximo.
+	private void addMaxConstraint(Refinement ref) {
+		List<Term> fakeConstraintList = new LinkedList<Term>();
+		// se añade el padre al problema
+		Integer parentIndex = problem.getIndex(ref.getParent().getId());
+		if (!problem.isBounded(parentIndex)) {
+			problem.addBoundingConstraint(parentIndex, 0, 100);
+		}
+		// para cada componente del refinamiento
+		for (int i = 0; i < ref.getOrRefinements().size(); i++) {
+			// se añadel el hijo al problema
+			GoalTaskElement child = ref.getOrRefinements().get(i);
+			Integer childIndex = problem.getIndex(child.getId());
+			if (!problem.isBounded(childIndex)) {
+				problem.addBoundingConstraint(childIndex, 0, 100);
+			}
+			// 1. se añade children_i - parent <= 0
+			List<Term> termList = new LinkedList<Term>();
+			termList.add(new Term(1d, childIndex));
+			termList.add(new Term(-1d, parentIndex));
+			LinearConstraint lc = new LinearConstraint(termList, 0, Comparator.LowerOrEqual);
+			problem.addConstraint(lc);
+			// 2. Se añade una variable ficticia que solo puede tomar los valores 0 y 1.
+			IntentionalElement fakeChild = new IntentionalElement("fake_" + child.getId(), "Fake variable for max");
+			Integer fakeChildIndex = problem.getIndex(fakeChild.getId());
+			problem.addBoundingConstraint(fakeChildIndex, 0, 1);
+			// 3. Se añade la constraint BigM: y-children_I-BigM*fake_i <=BigM
+			termList = new LinkedList<Term>();
+			termList.add(new Term(1d, parentIndex));
+			termList.add(new Term(-1d, childIndex));
+			termList.add(new Term(bigM, fakeChildIndex));
+			lc = new LinearConstraint(termList, bigM.intValue(), Comparator.LowerOrEqual);
+			problem.addConstraint(lc);
+			// 4. Se añade la fake a su restricción global
+			fakeConstraintList.add(new Term(1d, fakeChildIndex));
+		}
+		// 5. Se añade la restricción sum_fakeChild_i=1
+		problem.addEqualityConstraint(new LinearConstraint(fakeConstraintList, 1, Comparator.Equal));
+		if (fakeConstraintList.size() == 1) {
+			System.out.println("El problema es para " + ref.getParent().getId());
+		}
+
+	}
+
+	private void addMinConstraint(Refinement ref) {
+		List<Term> fakeConstraintList = new LinkedList<Term>();
+		// se añade el padre al problema
+		Integer parentIndex = problem.getIndex(ref.getParent().getId());
+		if (!problem.isBounded(parentIndex)) {
+			problem.addBoundingConstraint(parentIndex, 0, 100);
+		}
+		// para cada componente del refinamiento
+		for (int i = 0; i < ref.getAndRefinements().size(); i++) {
+			// se añadel el hijo al problema
+			GoalTaskElement child = ref.getAndRefinements().get(i);
+			Integer childIndex = problem.getIndex(child.getId());
+			if (!problem.isBounded(childIndex)) {
+				problem.addBoundingConstraint(childIndex, 0, 100);
+			}
+			// 1. Se añade paren-children_i<=0
+			List<Term> termList = new LinkedList<Term>();
+			termList.add(new Term(1d, parentIndex));
+			termList.add(new Term(-1d, childIndex));
+			LinearConstraint lc = new LinearConstraint(termList, 0, Comparator.LowerOrEqual);
+			problem.addConstraint(lc);
+			// 2. Se añade una variable ficticia que solo puede tomar los valores 0 y 1.
+			IntentionalElement fakeChild = new IntentionalElement("fake_" + child.getId(), "Fake variable for min");
+			Integer fakeChildIndex = problem.getIndex(fakeChild.getId());
+			problem.addBoundingConstraint(fakeChildIndex, 0, 1);
+			// 3. Se añade la constraint de BigM: children_i-parent+bigM*fake_i<=bigM
+			termList = new LinkedList<Term>();
+			termList.add(new Term(-1d, parentIndex));
+			termList.add(new Term(1d, childIndex));
+			termList.add(new Term(bigM, fakeChildIndex));
+			lc = new LinearConstraint(termList, bigM.intValue(), Comparator.LowerOrEqual);
+			problem.addConstraint(lc);
+			// 4. Se añade la fake a su restricción global
+			fakeConstraintList.add(new Term(1d, fakeChildIndex));
+		}
+		// 5. Se añade la restricción sum_fakeChild_i=1
+		problem.addEqualityConstraint(new LinearConstraint(fakeConstraintList, 1, Comparator.Equal));
+		if (fakeConstraintList.size() == 1) {
+			System.out.println("El problema es para " + ref.getParent().getId());
+		}
+	}
+
+	private void addUnaryRefinement(Refinement ref) {
+		GoalTaskElement child = (ref.getOrRefinements().size() == 1 ? ref.getOrRefinements().get(0)
+				: ref.getAndRefinements().get(0));
+		Integer parentIndex = problem.getIndex(ref.getParent().getId());
+		if (!problem.isBounded(parentIndex)) {
+			problem.addBoundingConstraint(parentIndex, 0, 100);
+		}
+		Integer childIndex = problem.getIndex(child.getId());
+		if (!problem.isBounded(childIndex)) {
+			problem.addBoundingConstraint(childIndex, 0, 100);
+		}
+		List<Term> termList = new LinkedList<Term>();
+		termList.add(new Term(1d, parentIndex));
+		termList.add(new Term(-1d, childIndex));
+		problem.addEqualityConstraint(new LinearConstraint(termList, 0, Comparator.Equal));
+	}
+
+	private void addRefinementsBigM(Actor act) {
 		Iterator<Refinement> refinementIterator = act.getRefinementList().values().iterator();
-		// System.out.println("Refinements para "+act.getText());
-		List<LinearConstraint> aux;
 
 		while (refinementIterator.hasNext()) {
 			Refinement ref = refinementIterator.next();
+			// dada las restricciones del modelo, los refinements solo pueden ser de uno de
+			// los dos tipos.
 			if (!ref.getAndRefinements().isEmpty()) {
-				List<GoalTaskElement> children = ref.getAndRefinements();
-				// se consigue el identificador del primer elemento
-				Integer x_1Index = problem.getIndex(children.get(0).getId());
-				if (!problem.isBounded(x_1Index)) {
-					problem.addBoundingConstraint(x_1Index, 0, 100);
+				if (ref.getAndRefinements().size() == 1) {
+					addUnaryRefinement(ref);
+				} else {
+					addMinConstraint(ref);
 				}
-				for (int i = 0; i < children.size() - 1; i++) {
-					IntentionalElement alfa = new IntentionalElement(ref.getParent().getId() + "_alfa_" + i, "alfa");
-					IntentionalElement fakeY = new IntentionalElement(ref.getParent().getId() + "_y_" + i, "alfa");
-					// se añaden a la lista de identificadores
-					int alfaIndex = problem.getIndex(alfa.getId());
-					if (!problem.isBounded(alfaIndex)) {
-						problem.addBoundingConstraint(alfaIndex, 0, 100);
-					}
-					int fakeYIndex = problem.getIndex(fakeY.getId());
-					// se mete en la lista de variables binarias
-					problem.addBoundingConstraint(fakeYIndex, 0, 1);
-					// cogemos el índice de la siguiente variable
-					GoalTaskElement x2 = children.get(i + 1);
-					int x2Index = problem.getIndex(x2.getId());
-					if (!problem.isBounded(x2Index)) {
-						problem.addBoundingConstraint(x2Index, 0, 100);
-					}
-					// se añaden las constraints al problema
-					aux = getAndConstraint(alfaIndex, fakeYIndex, x_1Index, x2Index);
-					problem.addConstraintList(aux);
-					// se asigna alfa al al siguiente x1
-					x_1Index = alfaIndex;
-					// for(int j=0;j<aux.size();j++) { System.out.println(aux.get(j).toString()); }
-				}
-				// se a�aden las restricciones asociadas a la variable real
-				IntentionalElement fakeY = new IntentionalElement(ref.getParent().getId() + "_y_last", "alfa");
-				int fakeYIndex = problem.getIndex(fakeY.getId());
-				// se mete en la lista de variables binarias
-				problem.addBoundingConstraint(fakeYIndex, 0, 1);
-				int xIndex = problem.getIndex(ref.getParent().getId());
-				int x_2Index = problem.getIndex(children.get(children.size() - 1).getId());
-				if (!problem.isBounded(xIndex)) {
-					problem.addBoundingConstraint(xIndex, 0, 100);
-				}
-				if (!problem.isBounded(x_2Index)) {
-					problem.addBoundingConstraint(x_2Index, 0, 100);
-				}
-				aux = getAndConstraint(xIndex, fakeYIndex, x_1Index, x_2Index);
-
-				// for(int j=0;j<aux.size();j++) { System.out.println(aux.get(j).toString()); }
-				problem.addConstraintList(aux);
-
-				// System.out.println("**********************************");
 			} else {
-				List<GoalTaskElement> children = ref.getOrRefinements();
-				int x1Index = problem.getIndex(children.get(0).getId());
-				if (!problem.isBounded(x1Index)) {
-					problem.addBoundingConstraint(x1Index, 0, 100);
+				if (ref.getOrRefinements().size() == 1) {
+					addUnaryRefinement(ref);
+				} else {
+					addMaxConstraint(ref);
 				}
-				for (int i = 0; i < children.size() - 1; i++) {
-					IntentionalElement alfa = new IntentionalElement(ref.getParent().getId() + "_alfa_" + i, "alfa");
-					IntentionalElement fakeY = new IntentionalElement(ref.getParent().getId() + "_y_" + i, "alfa");
-					// se añaden a la lista de identificadores
-					int alfaIndex = problem.getIndex(alfa.getId());
-					if (!problem.isBounded(alfaIndex)) {
-						problem.addBoundingConstraint(alfaIndex, 0, 100);
-					}
-					int fakeYIndex = problem.getIndex(fakeY.getId());
-					// se mete en la lista de variables binarias
-					problem.addBoundingConstraint(fakeYIndex, 0, 1);
-					// cogemos el índice de la siguiente variable
-					GoalTaskElement x2 = children.get(i + 1);
-					int x2Index = problem.getIndex(x2.getId());
-					if (!problem.isBounded(x2Index)) {
-						problem.addBoundingConstraint(x2Index, 0, 100);
-					}
-					// se añaden las constraints al problema
-					aux = getOrConstraints(alfaIndex, fakeYIndex, x1Index, x2Index);
-					/*
-					 * for(int j=0;j<aux.size();j++) { System.out.println(aux.get(j).toString()); }
-					 */
-					problem.addConstraintList(aux);
-					// se asigna alfa al al siguiente x1
-					x1Index = alfaIndex;
-				}
-				// se a�aden las restricciones asociadas a la variable real
-				IntentionalElement fakeY = new IntentionalElement(ref.getParent().getId() + "_y_last", "alfa");
-				int fakeYIndex = problem.getIndex(fakeY.getId());
-				// se mete en la lista de variables binarias
-				problem.addBoundingConstraint(fakeYIndex, 0, 1);
-				int xIndex = problem.getIndex(ref.getParent().getId());
-				int x2Index = problem.getIndex(children.get(children.size() - 1).getId());
-
-				if (!problem.isBounded(xIndex)) {
-					problem.addBoundingConstraint(xIndex, 0, 100);
-				}
-				if (!problem.isBounded(x2Index)) {
-					problem.addBoundingConstraint(x2Index, 0, 100);
-				}
-				aux = getOrConstraints(xIndex, fakeYIndex, x1Index, x2Index);
-				problem.addConstraintList(aux);
-				/*
-				 * for(int j=0;j<aux.size();j++) { System.out.println(aux.get(j).toString()); }
-				 * System.out.println("**********************************");
-				 */
 			}
 		}
+
 	}
 
 	private void addContributions(Actor act) {
@@ -182,8 +189,6 @@ public class IStarModelTranslator {
 			Contribution contribution = act.getContributionList().get(keyContIterator.next());
 			// se busca el índice del objetivo contribución, si es que existe.
 			int qualityIndex = problem.getIndex(contribution.getTarget().getId());
-			// System.out.println("Indice quality: " + qualityIndex + " " +
-			// contribution.getTarget().getText());
 			if (!problem.isBounded(qualityIndex)) {
 				problem.addBoundingConstraint(qualityIndex, 0, 100);
 			}
@@ -195,7 +200,7 @@ public class IStarModelTranslator {
 				if (!problem.isBounded(index)) {
 					problem.addBoundingConstraint(index, 0, 100);
 				}
-				termList.add(new Term(-1d, index));
+				termList.add(new Term(-0.75d, index));
 			}
 			// help
 			contList = contribution.getHelpList();
@@ -204,7 +209,7 @@ public class IStarModelTranslator {
 				if (!problem.isBounded(index)) {
 					problem.addBoundingConstraint(index, 0, 100);
 				}
-				termList.add(new Term(-0.75d, index));
+				termList.add(new Term(-0.25d, index));
 			}
 			// hurt
 			contList = contribution.getHurtList();
@@ -213,17 +218,25 @@ public class IStarModelTranslator {
 				if (!problem.isBounded(index)) {
 					problem.addBoundingConstraint(index, 0, 100);
 				}
-				termList.add(new Term(-0.5d, index));
+				termList.add(new Term(0.25d, index));
+			}
+			// break
+			contList = contribution.getBreakList();
+			for (int i = 0; i < contList.size(); i++) {
+				index = problem.getIndex(contList.get(i).getId());
+				if (!problem.isBounded(index)) {
+					problem.addBoundingConstraint(index, 0, 100);
+				}
+				termList.add(new Term(0.75d, index));
 			}
 			// normalización de valores
-			Double maxQuality = getMaxQuality(termList);
-			// System.out.println(maxQuality);
-			Double factor = 100 / maxQuality;
+			/*Double maxQuality = getMaxQuality(termList);
+			Double factor = 100 / maxQuality;*/
 			for (int i = 0; i < termList.size(); i++) {
-				termList.get(i).setWeight(termList.get(i).getWeight() * factor);
+				termList.get(i).setWeight(termList.get(i).getWeight()/termList.size());
 			}
 			termList.add(new Term(1d, qualityIndex));
-			LinearConstraint toAdd = new LinearConstraint(termList, 0, Comparator.Equal);
+			LinearConstraint toAdd = new LinearConstraint(termList, 50, Comparator.Equal);
 			res.add(toAdd);
 			termList = new LinkedList<Term>();
 		}
@@ -275,13 +288,11 @@ public class IStarModelTranslator {
 			termList.add(new Term(1d, dependerEle));
 			termList.add(new Term(-1d, dependum));
 			LinearConstraint lc1 = new LinearConstraint(termList, 0, Comparator.LowerOrEqual);
-			// System.out.println("LC1: "+lc1.toString());
 			problem.addConstraint(lc1);
 			termList = new LinkedList<Term>();
 			termList.add(new Term(1d, dependum));
 			termList.add(new Term(-1d, dependeeEle));
 			LinearConstraint lc2 = new LinearConstraint(termList, 0, Comparator.LowerOrEqual);
-			// System.out.println("LC2: "+lc2.toString());
 			problem.addConstraint(lc2);
 			// si los elementos no están en la lista de boudings se actualizan
 			if (!problem.isBounded(dependerEle)) {
@@ -298,94 +309,9 @@ public class IStarModelTranslator {
 
 	private Double getMaxQuality(List<Term> termList) {
 		Double res = 0d;
-		// System.out.println("termList.size() " + termList.size());
 		for (int i = 0; i < termList.size(); i++) {
 			res = res + Math.abs(termList.get(i).getWeight()) * 100;
 		}
-		return res;
-	}
-
-	private List<LinearConstraint> getAndConstraint(int alfaIndex, int yIndex, int x1Index, int x2Index) {
-		List<LinearConstraint> res = new LinkedList<LinearConstraint>();
-		// System.out.println("ANDConstraint indexes: "+alfaIndex+" "+yIndex+"
-		// "+x1Index+" "+x2Index);
-		// generamos las restricciones.
-		// R1: -x1+x2-My<=0
-		List<Term> terms = new LinkedList<Term>();
-		terms.add(new Term(-1d, x1Index));
-		terms.add(new Term(1d, x2Index));
-		terms.add(new Term(-bigM, yIndex));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
-		// R2: x1-x2+My<=M
-		terms = new LinkedList<Term>();
-		terms.add(new Term(1d, x1Index));
-		terms.add(new Term(-1d, x2Index));
-		terms.add(new Term(bigM, yIndex));
-		res.add(new LinearConstraint(terms, bigM.intValue(), Comparator.LowerOrEqual));
-		// R3: alfa-x1 <=0
-		terms = new LinkedList<Term>();
-		terms.add(new Term(1d, alfaIndex));
-		terms.add(new Term(-1d, x1Index));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
-		// R4: alfa-x2<=0
-		terms = new LinkedList<Term>();
-		terms.add(new Term(1d, alfaIndex));
-		terms.add(new Term(-1d, x2Index));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
-		// R5:-alfa+x1+My<=M
-		terms = new LinkedList<Term>();
-		terms.add(new Term(-1d, alfaIndex));
-		terms.add(new Term(1d, x1Index));
-		terms.add(new Term(bigM, yIndex));
-		res.add(new LinearConstraint(terms, bigM.intValue(), Comparator.LowerOrEqual));
-		// R6: -alfa+x2-My<=0
-		terms = new LinkedList<Term>();
-		terms.add(new Term(-1d, alfaIndex));
-		terms.add(new Term(1d, x2Index));
-		terms.add(new Term(-bigM, yIndex));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
-		return res;
-	}
-
-	private List<LinearConstraint> getOrConstraints(int alfaIndex, int yIndex, int x1Index, int x2Index) {
-		List<LinearConstraint> res = new LinkedList<LinearConstraint>();
-		// System.out.println("ORConstraint indexes: "+alfaIndex+" "+yIndex+"
-		// "+x1Index+" "+x2Index);
-		// generamos las restricciones.
-		// R1: x1-x2-My<=0
-		List<Term> terms = new LinkedList<Term>();
-		terms.add(new Term(1d, x1Index));
-		terms.add(new Term(-1d, x2Index));
-		terms.add(new Term(-bigM, yIndex));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
-		// R2: -x1+x2+My<=M
-		terms = new LinkedList<Term>();
-		terms.add(new Term(-1d, x1Index));
-		terms.add(new Term(1d, x2Index));
-		terms.add(new Term(bigM, yIndex));
-		res.add(new LinearConstraint(terms, bigM.intValue(), Comparator.LowerOrEqual));
-		// R3: -alfa+x1 <=0
-		terms = new LinkedList<Term>();
-		terms.add(new Term(-1d, alfaIndex));
-		terms.add(new Term(1d, x1Index));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
-		// R4: -alfa+x2<=0
-		terms = new LinkedList<Term>();
-		terms.add(new Term(-1d, alfaIndex));
-		terms.add(new Term(1d, x2Index));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
-		// R5:alfa-x1+My<=M
-		terms = new LinkedList<Term>();
-		terms.add(new Term(1d, alfaIndex));
-		terms.add(new Term(-1d, x1Index));
-		terms.add(new Term(bigM, yIndex));
-		res.add(new LinearConstraint(terms, bigM.intValue(), Comparator.LowerOrEqual));
-		// R6: alfa-x2-My<=0
-		terms = new LinkedList<Term>();
-		terms.add(new Term(1d, alfaIndex));
-		terms.add(new Term(-1d, x2Index));
-		terms.add(new Term(-bigM, yIndex));
-		res.add(new LinearConstraint(terms, 0, Comparator.LowerOrEqual));
 		return res;
 	}
 
@@ -421,7 +347,6 @@ public class IStarModelTranslator {
 					if (satLevelMap.containsKey(id)) {
 						satLevel = satLevelMap.get(id);
 					} else {
-						// System.out.println("No hay nivel de satisfacción asociado a "+id);
 						satLevel = null;
 					}
 				} else if (line.contains("\"customProperties\"") && satLevel != null) {
@@ -449,7 +374,6 @@ public class IStarModelTranslator {
 					reader.close();
 					pw.close();
 				} catch (IOException e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 		}
@@ -474,7 +398,6 @@ public class IStarModelTranslator {
 				Double number = Double.parseDouble(texto);
 				Integer var = problem.getVariables().get(index);
 				resList.put(var, number.intValue());
-				// System.out.println(var+":"+texto);
 				texto = br.readLine();
 				index++;
 			}
@@ -528,7 +451,6 @@ public class IStarModelTranslator {
 			// lo primero que lee esta función es siempre un identificador
 			if (!lastLine.contains("\"display\": {},")) {
 				while (!prevLine.equals("}") || !line.contains("},")) {
-					//System.out.println(line);
 					if (line.contains("}")) {
 						if (prevLine.contains("\"y\":")) {
 							printer.println(line);
@@ -569,7 +491,6 @@ public class IStarModelTranslator {
 			}
 			for (int i = 0; i < pendingKeys.size() - 1; i++) {
 				printer.println('"' + pendingKeys.get(i) + '"' + ": {");
-				// System.out.println(pendingKeys.get(i));
 				printer.println(generateColorLabel(satLevelMap.get(pendingKeys.get(i))));
 				printer.println("},");
 			}
@@ -616,7 +537,7 @@ public class IStarModelTranslator {
 	}
 
 	// El nivel de satisfacción de un agente se mide como la suma ponderada de sus
-	// elementos raíz
+	// elementos raíz -> por defecto es un problema de maximización
 	public void setObjectiveFunctionForAgent(String id) {
 		// 1. localizar al agente
 		Actor actor = model.getActor(id);
