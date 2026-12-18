@@ -1,4 +1,7 @@
-Cane=1
-Web=1
-"User DLA"=1
-"Automatic lock"=1
+Cane=0
+Rollator=1
+Pedometer=1
+Stairlift=1
+Kitchen=1
+Bathroom=1
+7f9b4484-a195-49f3-93d0-2f539d66163a=60

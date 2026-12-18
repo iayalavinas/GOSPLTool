@@ -1,0 +1,1801 @@
+{
+  "actors": [
+    {
+      "id": "22fbd12a-3fee-4ef9-bbf7-9e07698e216e",
+      "text": "DiverCare",
+      "type": "istar.Agent",
+      "x": 67,
+      "y": 536,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 80
+      },
+      "nodes": [
+        {
+          "id": "65b80b11-c84b-4409-a0f0-ddbc9369de93",
+          "text": "Remove architectural barriers",
+          "type": "istar.Task",
+          "x": 135,
+          "y": 549,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "608a21d6-18c7-4a8b-ab17-81e1ae3f0a82",
+          "text": "Detect falls",
+          "type": "istar.Task",
+          "x": 326,
+          "y": 547,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "129d3954-7fff-42de-84cd-52e4e016c30b",
+          "text": "Provide emergency service",
+          "type": "istar.Task",
+          "x": 911,
+          "y": 552,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "a56767a1-fc07-4702-9d70-626e524199df",
+          "text": "Control user activity",
+          "type": "istar.Task",
+          "x": 535,
+          "y": 548,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "97c052f7-9681-4280-a2aa-c24f0db1b62f",
+          "text": "Report user state",
+          "type": "istar.Task",
+          "x": 725,
+          "y": 547,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "2ccb3123-45ee-4631-8478-22d45677308d",
+          "text": "Install a stairlift",
+          "type": "istar.Task",
+          "x": 82,
+          "y": 601,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "cb69a1c6-9826-487e-9588-e04cebcbda55",
+          "text": "Install automatic door",
+          "type": "istar.Task",
+          "x": 181,
+          "y": 601,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "8d537bae-88e2-4d52-a99c-92d90e17f861",
+          "text": "Install automatic-lock",
+          "type": "istar.Task",
+          "x": 94,
+          "y": 651,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "15585e04-cf29-43c5-8ae0-f824b1d5a468",
+          "text": "Install automatic opening-closure",
+          "type": "istar.Task",
+          "x": 195,
+          "y": 645,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "0790baa2-d837-4820-8ad5-62c37811714d",
+          "text": "Detect fall using hip",
+          "type": "istar.Task",
+          "x": 276,
+          "y": 601,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "20397991-cf8d-451d-8b59-a76aa8feb6fe",
+          "text": "Detect falls using chest",
+          "type": "istar.Task",
+          "x": 379,
+          "y": 602,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "e393ddcd-0c22-4fa7-ad5c-7f1b4e0303d6",
+          "text": "Monitor user activity",
+          "type": "istar.Task",
+          "x": 479,
+          "y": 601,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "ecd46de9-52f1-40dd-92a4-6f91ac7c3f25",
+          "text": "Send reminders",
+          "type": "istar.Task",
+          "x": 577,
+          "y": 600,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "cd5d20a4-3601-4143-a33d-c11bd9056d8b",
+          "text": "Monitor Wearable Sensors",
+          "type": "istar.Task",
+          "x": 408,
+          "y": 647,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "87c147df-8faf-4e89-8d58-13129c46606f",
+          "text": "Monitor user location",
+          "type": "istar.Task",
+          "x": 511,
+          "y": 648,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "b673c2d2-c8d2-4a16-86bd-29a1a28c4c55",
+          "text": "Monitor pedometer",
+          "type": "istar.Task",
+          "x": 387,
+          "y": 708,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "be5f84a1-914b-4e50-9d4a-ba909c8c4ae5",
+          "text": "Monitor cane",
+          "type": "istar.Task",
+          "x": 285,
+          "y": 709,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "5e644b01-bc33-401c-a81e-69207a492107",
+          "text": "Monitor rollator",
+          "type": "istar.Task",
+          "x": 484,
+          "y": 706,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "ed6eb4be-d196-4326-abf2-1d88237f3fb6",
+          "text": "Report emergency",
+          "type": "istar.Task",
+          "x": 676,
+          "y": 601,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "6d3c786a-9e4a-4758-a175-5d3bafcfb4ef",
+          "text": "Report current state",
+          "type": "istar.Task",
+          "x": 775,
+          "y": 601,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "2013f8fe-02ce-4167-bbb1-2f00940e6cd2",
+          "text": "Report activity level",
+          "type": "istar.Task",
+          "x": 813,
+          "y": 648,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "5992dd4e-e5a9-4c0c-bbfe-a86390122de5",
+          "text": "Report DLA",
+          "type": "istar.Task",
+          "x": 915,
+          "y": 647,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "5620b752-97ec-48e5-82b2-dce4858f3b0e",
+          "text": "To have a communication platform",
+          "type": "istar.Task",
+          "x": 609,
+          "y": 647,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "ce273edf-09a3-4bae-bbbb-6d3a7c134d65",
+          "text": "Inform of the situation",
+          "type": "istar.Task",
+          "x": 710,
+          "y": 647,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "3a10fc11-e929-4300-92ff-51adfcbb8ac7",
+          "text": "Have a web platform",
+          "type": "istar.Task",
+          "x": 725,
+          "y": 707,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "bbe89794-c654-433c-bbe4-93354a036582",
+          "text": "Have an app",
+          "type": "istar.Task",
+          "x": 627,
+          "y": 706,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "abdf8870-f6ac-4b64-a43a-c604211ca4bc",
+          "text": "Give a phone alarm",
+          "type": "istar.Task",
+          "x": 825,
+          "y": 707,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "bace2531-e329-4ae6-a353-d713c6563df3",
+          "text": "Have a phone call",
+          "type": "istar.Task",
+          "x": 925,
+          "y": 707,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "4a79ad74-422f-4afb-9424-ce0d303d29f9",
+          "text": "Provide Emergency button",
+          "type": "istar.Task",
+          "x": 874,
+          "y": 601,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "e0553092-a5ce-492e-9773-5f532a34e723",
+          "text": "Provide phone assistant",
+          "type": "istar.Task",
+          "x": 975,
+          "y": 602,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "d8513d22-0e8b-44ba-badc-eb546b455ed0",
+      "text": "Final user",
+      "type": "istar.Actor",
+      "x": 67,
+      "y": 190,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 66
+      },
+      "nodes": [
+        {
+          "id": "563e3e3e-9ad2-4b9d-b3d3-6e9369a2c44d",
+          "text": "Independent life",
+          "type": "istar.Goal",
+          "x": 250,
+          "y": 220,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 96
+          }
+        },
+        {
+          "id": "a0d44c62-de0e-4f50-a0e4-36be4dfe997c",
+          "text": "Healthy life",
+          "type": "istar.Goal",
+          "x": 666,
+          "y": 222,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        },
+        {
+          "id": "6273b719-106f-404c-b6d2-3d9862b1a3dc",
+          "text": "Cheap",
+          "type": "istar.Quality",
+          "x": 137,
+          "y": 205,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 50
+          }
+        },
+        {
+          "id": "374c1dd4-1d86-4f85-b321-f6d26aa8c484",
+          "text": "Privacy",
+          "type": "istar.Quality",
+          "x": 560,
+          "y": 207,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 50
+          }
+        },
+        {
+          "id": "3a20904e-f5f8-4ecb-afb5-a86b0c1dc14a",
+          "text": "Reliable",
+          "type": "istar.Quality",
+          "x": 358,
+          "y": 212,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 50
+          }
+        },
+        {
+          "id": "393dc440-db68-4746-a705-28638d04d76e",
+          "text": "Architectural barriers free",
+          "type": "istar.Goal",
+          "x": 158,
+          "y": 274,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 96
+          }
+        },
+        {
+          "id": "07b8845c-16d9-43cf-8492-dd33ad3130e9",
+          "text": "Having an emergency system",
+          "type": "istar.Goal",
+          "x": 283,
+          "y": 271,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "723b9bb4-66df-49b3-9fe8-364f5a39f24e",
+          "text": "No stairs at home",
+          "type": "istar.Goal",
+          "x": 72,
+          "y": 321,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "46b16602-d157-4163-aef6-b5b082017fb4",
+          "text": "To have an automatic lock",
+          "type": "istar.Goal",
+          "x": 166,
+          "y": 327,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 96
+          }
+        },
+        {
+          "id": "efc75256-0d08-4341-93aa-3447ab4e229c",
+          "text": "To have doors that automatically open and close",
+          "type": "istar.Goal",
+          "x": 261,
+          "y": 326,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "d3c6bb88-ef05-4adf-9ba8-b4a45efbeca3",
+          "text": "To have a fall detection system",
+          "type": "istar.Goal",
+          "x": 382,
+          "y": 329,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "551fa5fe-0ee9-4961-ae20-bd77f2b9081d",
+          "text": "To have a system to raise alarms",
+          "type": "istar.Goal",
+          "x": 488,
+          "y": 328,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "c98f0e72-df13-4177-b628-2012e69c399b",
+          "text": "Push an emergency button",
+          "type": "istar.Task",
+          "x": 523,
+          "y": 382,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "f7bd5fc1-3091-4185-a742-3efb99f6afc6",
+          "text": "Call an assitant",
+          "type": "istar.Task",
+          "x": 625,
+          "y": 384,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "7f98c371-12bc-43a8-bbaf-66344dfc50c1",
+          "text": "Wear a hip-accelerometer",
+          "type": "istar.Task",
+          "x": 315,
+          "y": 382,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "083dbc54-74dd-494c-a6f5-2c887bd766b9",
+          "text": "Wear a chest accelerometer",
+          "type": "istar.Task",
+          "x": 420,
+          "y": 384,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "f59a79aa-3992-47c6-84fd-5214cd74ec2f",
+          "text": "Comfort",
+          "type": "istar.Quality",
+          "x": 457,
+          "y": 212,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 50
+          }
+        },
+        {
+          "id": "8923718e-e456-4a41-ae86-433397ae956d",
+          "text": "To have my activity level controlled",
+          "type": "istar.Goal",
+          "x": 578,
+          "y": 285,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "30a2fedb-fb60-4ec1-9fb5-d5a1f740bd7c",
+          "text": "To have my habits controlled",
+          "type": "istar.Goal",
+          "x": 677,
+          "y": 288,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "bfccb195-3925-498e-bbad-5e320fbcc9ee",
+          "text": "To receive advice",
+          "type": "istar.Goal",
+          "x": 777,
+          "y": 291,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "3295130e-698b-4dc7-b9c8-480c61e5b6a3",
+      "text": "Caregiver",
+      "type": "istar.Actor",
+      "x": 385,
+      "y": 1021,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 70
+      },
+      "nodes": [
+        {
+          "id": "d68aacff-748a-446a-ae96-4333aa372152",
+          "text": "To be informed about user condition",
+          "type": "istar.Goal",
+          "x": 682,
+          "y": 1107,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 98
+          }
+        },
+        {
+          "id": "ebc01565-4b65-47cb-86e6-f02cda393d4c",
+          "text": "User-friendly",
+          "type": "istar.Quality",
+          "x": 861,
+          "y": 1092,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 68
+          }
+        },
+        {
+          "id": "e31e99b4-9149-46b2-95cf-92386bfb18f5",
+          "text": "To be informed about activity level",
+          "type": "istar.Goal",
+          "x": 643,
+          "y": 1032,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 98
+          }
+        },
+        {
+          "id": "7f9b4484-a195-49f3-93d0-2f539d66163a",
+          "text": "Cheap",
+          "type": "istar.Quality",
+          "x": 569,
+          "y": 1082,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 44
+          }
+        },
+        {
+          "id": "21a5bc3b-edcf-4d37-bbb4-52688e0a0893",
+          "text": "To be informed about his/her habits",
+          "type": "istar.Goal",
+          "x": 775,
+          "y": 1030,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "f65cd968-8844-4f77-99d9-f34b6355fa5c",
+          "text": "To be informed in case of an emergency",
+          "type": "istar.Goal",
+          "x": 997,
+          "y": 1082,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "00287cd1-affb-4566-b8d7-eab3c735510e",
+          "text": "To receive a call",
+          "type": "istar.Task",
+          "x": 896,
+          "y": 1037,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "6f686482-658d-4142-bf4a-ca50630dbf56",
+          "text": "To receive an alert",
+          "type": "istar.Task",
+          "x": 995,
+          "y": 1038,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        },
+        {
+          "id": "b04e265f-e2b6-4c28-8160-eafc94ed2ad8",
+          "text": "To have a platform",
+          "type": "istar.Goal",
+          "x": 447,
+          "y": 1089,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 96
+          }
+        },
+        {
+          "id": "59a2e3a9-d23e-4c10-a6fd-07c367e5dbaa",
+          "text": "To have an app",
+          "type": "istar.Goal",
+          "x": 447,
+          "y": 1033,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 96
+          }
+        },
+        {
+          "id": "06659a10-9b6b-436c-9706-274c5af481a5",
+          "text": "To have a website",
+          "type": "istar.Goal",
+          "x": 549,
+          "y": 1034,
+          "customProperties": {
+            "Description": "",
+		    "satLevel": 0
+          }
+        }
+      ]
+    }
+  ],
+  "orphans": [],
+  "dependencies": [
+    {
+      "id": "bff43e72-944d-4116-9d07-797fc4ef3c69",
+      "text": "Stairlift",
+      "type": "istar.Resource",
+      "x": 85,
+      "y": 460,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "723b9bb4-66df-49b3-9fe8-364f5a39f24e",
+      "target": "2ccb3123-45ee-4631-8478-22d45677308d"
+    },
+    {
+      "id": "b9dc2fc7-ccb1-40f6-9a02-d8721b406eed",
+      "text": "Automatic-lock",
+      "type": "istar.Resource",
+      "x": 183,
+      "y": 460,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 96
+      },
+      "source": "46b16602-d157-4163-aef6-b5b082017fb4",
+      "target": "8d537bae-88e2-4d52-a99c-92d90e17f861"
+    },
+    {
+      "id": "e0fd31a1-e67b-4297-a5f5-6d955d3a720e",
+      "text": "Automatic opening-closure",
+      "type": "istar.Resource",
+      "x": 280,
+      "y": 460,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "efc75256-0d08-4341-93aa-3447ab4e229c",
+      "target": "15585e04-cf29-43c5-8ae0-f824b1d5a468"
+    },
+    {
+      "id": "f74a4e17-8098-42b6-b059-80a18fc37a9c",
+      "text": "Emergency button",
+      "type": "istar.Resource",
+      "x": 576,
+      "y": 456,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "c98f0e72-df13-4177-b628-2012e69c399b",
+      "target": "4a79ad74-422f-4afb-9424-ce0d303d29f9"
+    },
+    {
+      "id": "947d550f-7748-44d4-a6f1-cb3643708239",
+      "text": "Phone assistant",
+      "type": "istar.Resource",
+      "x": 671,
+      "y": 457,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "f7bd5fc1-3091-4185-a742-3efb99f6afc6",
+      "target": "e0553092-a5ce-492e-9773-5f532a34e723"
+    },
+    {
+      "id": "b20a4939-412e-4c79-9c68-187a617ed18d",
+      "text": "Control my habits",
+      "type": "istar.Task",
+      "x": 833,
+      "y": 375,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "30a2fedb-fb60-4ec1-9fb5-d5a1f740bd7c",
+      "target": "87c147df-8faf-4e89-8d58-13129c46606f"
+    },
+    {
+      "id": "9b924a6e-6538-4a2b-96c4-2e4c8531fd83",
+      "text": "Receive advice",
+      "type": "istar.Task",
+      "x": 1075,
+      "y": 384,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 100
+      },
+      "source": "bfccb195-3925-498e-bbad-5e320fbcc9ee",
+      "target": "ecd46de9-52f1-40dd-92a4-6f91ac7c3f25"
+    },
+    {
+      "id": "2c6321f3-6f13-4d52-9f15-479dc07bbab0",
+      "text": "Call",
+      "type": "istar.Resource",
+      "x": 732,
+      "y": 885,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "00287cd1-affb-4566-b8d7-eab3c735510e",
+      "target": "abdf8870-f6ac-4b64-a43a-c604211ca4bc"
+    },
+    {
+      "id": "ae703b6c-7b76-4bb8-9f78-20baea6b1e19",
+      "text": "Alarm",
+      "type": "istar.Resource",
+      "x": 840,
+      "y": 901,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "6f686482-658d-4142-bf4a-ca50630dbf56",
+      "target": "bace2531-e329-4ae6-a353-d713c6563df3"
+    },
+    {
+      "id": "e5b97c63-1ebe-48fc-b386-79de8af6b599",
+      "text": "App",
+      "type": "istar.Resource",
+      "x": 436,
+      "y": 862,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 96
+      },
+      "source": "59a2e3a9-d23e-4c10-a6fd-07c367e5dbaa",
+      "target": "bbe89794-c654-433c-bbe4-93354a036582"
+    },
+    {
+      "id": "b289a99e-d585-474c-9094-8aa92dd62d37",
+      "text": "Website",
+      "type": "istar.Resource",
+      "x": 520,
+      "y": 902,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "06659a10-9b6b-436c-9706-274c5af481a5",
+      "target": "3a10fc11-e929-4300-92ff-51adfcbb8ac7"
+    },
+    {
+      "id": "2d54a2b3-01d9-49a4-b678-7e3ec01c674c",
+      "text": "Activity level report",
+      "type": "istar.Resource",
+      "x": 625,
+      "y": 893,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 98
+      },
+      "source": "e31e99b4-9149-46b2-95cf-92386bfb18f5",
+      "target": "2013f8fe-02ce-4167-bbb1-2f00940e6cd2"
+    },
+    {
+      "id": "d3dd3f30-a296-4059-8bf1-8238c26ccb1e",
+      "text": "DLA report",
+      "type": "istar.Resource",
+      "x": 1003,
+      "y": 907,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "21a5bc3b-edcf-4d37-bbb4-52688e0a0893",
+      "target": "5992dd4e-e5a9-4c0c-bbfe-a86390122de5"
+    },
+    {
+      "id": "23732aad-48a7-473c-a6da-4110bead132c",
+      "text": "Activity level controller",
+      "type": "istar.Resource",
+      "x": 774,
+      "y": 455,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "8923718e-e456-4a41-ae86-433397ae956d",
+      "target": "cd5d20a4-3601-4143-a33d-c11bd9056d8b"
+    },
+    {
+      "id": "0b5cea61-ee71-434a-a70f-e4a647c9e39c",
+      "text": "Fall detection system using hip",
+      "type": "istar.Resource",
+      "x": 379,
+      "y": 459,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "7f98c371-12bc-43a8-bbaf-66344dfc50c1",
+      "target": "0790baa2-d837-4820-8ad5-62c37811714d"
+    },
+    {
+      "id": "a58da29b-30fc-4c67-8508-c0df07f2a8d4",
+      "text": "Fall detection system using chest",
+      "type": "istar.Resource",
+      "x": 479,
+      "y": 456,
+      "customProperties": {
+        "Description": "",
+		    "satLevel": 0
+      },
+      "source": "083dbc54-74dd-494c-a6f5-2c887bd766b9",
+      "target": "20397991-cf8d-451d-8b59-a76aa8feb6fe"
+    }
+  ],
+  "links": [
+    {
+      "id": "4d8a4959-ccee-46d1-b2c4-29913f200d84",
+      "type": "istar.DependencyLink",
+      "source": "a58da29b-30fc-4c67-8508-c0df07f2a8d4",
+      "target": "20397991-cf8d-451d-8b59-a76aa8feb6fe"
+    },
+    {
+      "id": "d88e40f8-d495-4e55-9f38-fa20340f7d45",
+      "type": "istar.DependencyLink",
+      "source": "083dbc54-74dd-494c-a6f5-2c887bd766b9",
+      "target": "a58da29b-30fc-4c67-8508-c0df07f2a8d4"
+    },
+    {
+      "id": "3d47d08a-dc70-4498-a19c-aea5368c016a",
+      "type": "istar.DependencyLink",
+      "source": "0b5cea61-ee71-434a-a70f-e4a647c9e39c",
+      "target": "0790baa2-d837-4820-8ad5-62c37811714d"
+    },
+    {
+      "id": "bc2a533e-cdf9-4e1c-8c4c-36869eac413b",
+      "type": "istar.DependencyLink",
+      "source": "7f98c371-12bc-43a8-bbaf-66344dfc50c1",
+      "target": "0b5cea61-ee71-434a-a70f-e4a647c9e39c"
+    },
+    {
+      "id": "1552f240-8b7e-4374-8b08-e67d5184d160",
+      "type": "istar.DependencyLink",
+      "source": "23732aad-48a7-473c-a6da-4110bead132c",
+      "target": "cd5d20a4-3601-4143-a33d-c11bd9056d8b"
+    },
+    {
+      "id": "e89f9e9c-41bd-44c0-97ac-a0df831a4272",
+      "type": "istar.DependencyLink",
+      "source": "8923718e-e456-4a41-ae86-433397ae956d",
+      "target": "23732aad-48a7-473c-a6da-4110bead132c"
+    },
+    {
+      "id": "ef68be64-6bb2-4cbf-bbd1-7296b2dbd52b",
+      "type": "istar.DependencyLink",
+      "source": "d3dd3f30-a296-4059-8bf1-8238c26ccb1e",
+      "target": "5992dd4e-e5a9-4c0c-bbfe-a86390122de5"
+    },
+    {
+      "id": "d55cba3e-28b1-4878-89b1-68b90e7a3ff5",
+      "type": "istar.DependencyLink",
+      "source": "21a5bc3b-edcf-4d37-bbb4-52688e0a0893",
+      "target": "d3dd3f30-a296-4059-8bf1-8238c26ccb1e"
+    },
+    {
+      "id": "987b448f-e87b-486c-8404-7fd19894871e",
+      "type": "istar.DependencyLink",
+      "source": "2d54a2b3-01d9-49a4-b678-7e3ec01c674c",
+      "target": "2013f8fe-02ce-4167-bbb1-2f00940e6cd2"
+    },
+    {
+      "id": "fdffe43d-0d0b-4ab0-a20d-44d67487ed42",
+      "type": "istar.DependencyLink",
+      "source": "e31e99b4-9149-46b2-95cf-92386bfb18f5",
+      "target": "2d54a2b3-01d9-49a4-b678-7e3ec01c674c"
+    },
+    {
+      "id": "f36b9ec1-2ca0-4e3e-8949-99da9145bae7",
+      "type": "istar.DependencyLink",
+      "source": "b289a99e-d585-474c-9094-8aa92dd62d37",
+      "target": "3a10fc11-e929-4300-92ff-51adfcbb8ac7"
+    },
+    {
+      "id": "3a0b0fa1-e2bb-497b-b783-7e3926621fcb",
+      "type": "istar.DependencyLink",
+      "source": "06659a10-9b6b-436c-9706-274c5af481a5",
+      "target": "b289a99e-d585-474c-9094-8aa92dd62d37"
+    },
+    {
+      "id": "8f79b648-d7b0-4d6c-9775-02482056ed37",
+      "type": "istar.DependencyLink",
+      "source": "e5b97c63-1ebe-48fc-b386-79de8af6b599",
+      "target": "bbe89794-c654-433c-bbe4-93354a036582"
+    },
+    {
+      "id": "22a9cf7f-9c19-4b55-85ae-037b337c70ae",
+      "type": "istar.DependencyLink",
+      "source": "59a2e3a9-d23e-4c10-a6fd-07c367e5dbaa",
+      "target": "e5b97c63-1ebe-48fc-b386-79de8af6b599"
+    },
+    {
+      "id": "55c6094e-066f-4e09-a029-9b8b62cbb2da",
+      "type": "istar.DependencyLink",
+      "source": "ae703b6c-7b76-4bb8-9f78-20baea6b1e19",
+      "target": "bace2531-e329-4ae6-a353-d713c6563df3"
+    },
+    {
+      "id": "f3d3c9d2-999e-40da-a068-30984874ba0f",
+      "type": "istar.DependencyLink",
+      "source": "6f686482-658d-4142-bf4a-ca50630dbf56",
+      "target": "ae703b6c-7b76-4bb8-9f78-20baea6b1e19"
+    },
+    {
+      "id": "d7600598-123d-424e-8b96-3eea2d8521e0",
+      "type": "istar.DependencyLink",
+      "source": "2c6321f3-6f13-4d52-9f15-479dc07bbab0",
+      "target": "abdf8870-f6ac-4b64-a43a-c604211ca4bc"
+    },
+    {
+      "id": "39100ab2-f381-4429-899f-df516576c58d",
+      "type": "istar.DependencyLink",
+      "source": "00287cd1-affb-4566-b8d7-eab3c735510e",
+      "target": "2c6321f3-6f13-4d52-9f15-479dc07bbab0"
+    },
+    {
+      "id": "9441b95c-0ac8-4dd1-a755-6966879af20b",
+      "type": "istar.DependencyLink",
+      "source": "9b924a6e-6538-4a2b-96c4-2e4c8531fd83",
+      "target": "ecd46de9-52f1-40dd-92a4-6f91ac7c3f25"
+    },
+    {
+      "id": "01fdf148-18b8-4be2-9f25-96345f9a165b",
+      "type": "istar.DependencyLink",
+      "source": "bfccb195-3925-498e-bbad-5e320fbcc9ee",
+      "target": "9b924a6e-6538-4a2b-96c4-2e4c8531fd83"
+    },
+    {
+      "id": "78048858-93ae-4d8e-bd82-61cb3704f8ea",
+      "type": "istar.DependencyLink",
+      "source": "b20a4939-412e-4c79-9c68-187a617ed18d",
+      "target": "87c147df-8faf-4e89-8d58-13129c46606f"
+    },
+    {
+      "id": "78a7d08c-b0ca-441f-80ae-4be36c1f24d2",
+      "type": "istar.DependencyLink",
+      "source": "30a2fedb-fb60-4ec1-9fb5-d5a1f740bd7c",
+      "target": "b20a4939-412e-4c79-9c68-187a617ed18d"
+    },
+    {
+      "id": "3106b6d4-db78-4c3b-bcab-2f4ef716ca8e",
+      "type": "istar.DependencyLink",
+      "source": "947d550f-7748-44d4-a6f1-cb3643708239",
+      "target": "e0553092-a5ce-492e-9773-5f532a34e723"
+    },
+    {
+      "id": "64f8899d-9bba-4a3f-a371-79b9bb0f324d",
+      "type": "istar.DependencyLink",
+      "source": "f7bd5fc1-3091-4185-a742-3efb99f6afc6",
+      "target": "947d550f-7748-44d4-a6f1-cb3643708239"
+    },
+    {
+      "id": "311f6fd9-0efc-4bb2-b905-fefc955cd53c",
+      "type": "istar.DependencyLink",
+      "source": "f74a4e17-8098-42b6-b059-80a18fc37a9c",
+      "target": "4a79ad74-422f-4afb-9424-ce0d303d29f9"
+    },
+    {
+      "id": "160df6a9-d8e0-40a8-8f30-153a2bd9fee4",
+      "type": "istar.DependencyLink",
+      "source": "c98f0e72-df13-4177-b628-2012e69c399b",
+      "target": "f74a4e17-8098-42b6-b059-80a18fc37a9c"
+    },
+    {
+      "id": "e032d0b5-dcdb-4a7d-ab7d-9f08b0f0710b",
+      "type": "istar.DependencyLink",
+      "source": "e0fd31a1-e67b-4297-a5f5-6d955d3a720e",
+      "target": "15585e04-cf29-43c5-8ae0-f824b1d5a468"
+    },
+    {
+      "id": "15f54d04-b18c-4ed3-b4ed-b49c9847ed6a",
+      "type": "istar.DependencyLink",
+      "source": "efc75256-0d08-4341-93aa-3447ab4e229c",
+      "target": "e0fd31a1-e67b-4297-a5f5-6d955d3a720e"
+    },
+    {
+      "id": "a8e1639a-54fc-44db-94f0-a9ccc5cbc00b",
+      "type": "istar.DependencyLink",
+      "source": "b9dc2fc7-ccb1-40f6-9a02-d8721b406eed",
+      "target": "8d537bae-88e2-4d52-a99c-92d90e17f861"
+    },
+    {
+      "id": "89f05734-7595-4f5a-909c-7337d9c0b0eb",
+      "type": "istar.DependencyLink",
+      "source": "46b16602-d157-4163-aef6-b5b082017fb4",
+      "target": "b9dc2fc7-ccb1-40f6-9a02-d8721b406eed"
+    },
+    {
+      "id": "6428318b-90c9-422e-a223-c92013394064",
+      "type": "istar.DependencyLink",
+      "source": "bff43e72-944d-4116-9d07-797fc4ef3c69",
+      "target": "2ccb3123-45ee-4631-8478-22d45677308d"
+    },
+    {
+      "id": "1b3cdf82-3e1b-4683-a86e-3206d4aa3cf0",
+      "type": "istar.DependencyLink",
+      "source": "723b9bb4-66df-49b3-9fe8-364f5a39f24e",
+      "target": "bff43e72-944d-4116-9d07-797fc4ef3c69"
+    },
+    {
+      "id": "cc38c7bf-e0be-4ea3-8168-c9c9592ea113",
+      "type": "istar.OrRefinementLink",
+      "source": "2ccb3123-45ee-4631-8478-22d45677308d",
+      "target": "65b80b11-c84b-4409-a0f0-ddbc9369de93"
+    },
+    {
+      "id": "ca354d55-5a42-4ddc-b70f-beb2475f27a9",
+      "type": "istar.OrRefinementLink",
+      "source": "cb69a1c6-9826-487e-9588-e04cebcbda55",
+      "target": "65b80b11-c84b-4409-a0f0-ddbc9369de93"
+    },
+    {
+      "id": "a4d392a7-fc6a-466d-a79f-946ed6caa60b",
+      "type": "istar.OrRefinementLink",
+      "source": "8d537bae-88e2-4d52-a99c-92d90e17f861",
+      "target": "cb69a1c6-9826-487e-9588-e04cebcbda55"
+    },
+    {
+      "id": "05b13924-9572-4bc7-b4b1-49457d9188d4",
+      "type": "istar.OrRefinementLink",
+      "source": "15585e04-cf29-43c5-8ae0-f824b1d5a468",
+      "target": "cb69a1c6-9826-487e-9588-e04cebcbda55"
+    },
+    {
+      "id": "ee2bac2d-dde8-4d75-937b-251f0ed217b3",
+      "type": "istar.OrRefinementLink",
+      "source": "0790baa2-d837-4820-8ad5-62c37811714d",
+      "target": "608a21d6-18c7-4a8b-ab17-81e1ae3f0a82"
+    },
+    {
+      "id": "7790a49c-dbe5-48dc-bc42-23dd5427f654",
+      "type": "istar.OrRefinementLink",
+      "source": "20397991-cf8d-451d-8b59-a76aa8feb6fe",
+      "target": "608a21d6-18c7-4a8b-ab17-81e1ae3f0a82"
+    },
+    {
+      "id": "38459843-04d9-4bfb-bf89-9f9d8e3408e9",
+      "type": "istar.AndRefinementLink",
+      "source": "e393ddcd-0c22-4fa7-ad5c-7f1b4e0303d6",
+      "target": "a56767a1-fc07-4702-9d70-626e524199df"
+    },
+    {
+      "id": "7f114e8d-3505-4217-9720-85287553b3da",
+      "type": "istar.AndRefinementLink",
+      "source": "ecd46de9-52f1-40dd-92a4-6f91ac7c3f25",
+      "target": "a56767a1-fc07-4702-9d70-626e524199df"
+    },
+    {
+      "id": "130e5967-f541-4833-ad40-349f73fafca9",
+      "type": "istar.OrRefinementLink",
+      "source": "cd5d20a4-3601-4143-a33d-c11bd9056d8b",
+      "target": "e393ddcd-0c22-4fa7-ad5c-7f1b4e0303d6"
+    },
+    {
+      "id": "3f1fc581-9e1f-47d3-bbaa-b5c134998f0d",
+      "type": "istar.OrRefinementLink",
+      "source": "87c147df-8faf-4e89-8d58-13129c46606f",
+      "target": "e393ddcd-0c22-4fa7-ad5c-7f1b4e0303d6"
+    },
+    {
+      "id": "9b691b07-bfc4-4cc7-a860-2259ee1497b4",
+      "type": "istar.OrRefinementLink",
+      "source": "b673c2d2-c8d2-4a16-86bd-29a1a28c4c55",
+      "target": "cd5d20a4-3601-4143-a33d-c11bd9056d8b"
+    },
+    {
+      "id": "b2958e63-94fc-4502-9884-c8fc7498eb24",
+      "type": "istar.OrRefinementLink",
+      "source": "be5f84a1-914b-4e50-9d4a-ba909c8c4ae5",
+      "target": "cd5d20a4-3601-4143-a33d-c11bd9056d8b"
+    },
+    {
+      "id": "414a17a0-c79f-44dc-945e-4b0b7c0cddbc",
+      "type": "istar.OrRefinementLink",
+      "source": "5e644b01-bc33-401c-a81e-69207a492107",
+      "target": "cd5d20a4-3601-4143-a33d-c11bd9056d8b"
+    },
+    {
+      "id": "80a18e8c-8572-402a-8680-a73c2d5dd200",
+      "type": "istar.OrRefinementLink",
+      "source": "2013f8fe-02ce-4167-bbb1-2f00940e6cd2",
+      "target": "6d3c786a-9e4a-4758-a175-5d3bafcfb4ef"
+    },
+    {
+      "id": "d1f0fb88-e0e1-4649-92a5-fa784a8efc71",
+      "type": "istar.OrRefinementLink",
+      "source": "5992dd4e-e5a9-4c0c-bbfe-a86390122de5",
+      "target": "6d3c786a-9e4a-4758-a175-5d3bafcfb4ef"
+    },
+    {
+      "id": "418b9841-93e3-411e-9088-417cdac2dbfc",
+      "type": "istar.OrRefinementLink",
+      "source": "ed6eb4be-d196-4326-abf2-1d88237f3fb6",
+      "target": "97c052f7-9681-4280-a2aa-c24f0db1b62f"
+    },
+    {
+      "id": "22432bdb-c909-4753-adc3-569d2acc164e",
+      "type": "istar.OrRefinementLink",
+      "source": "6d3c786a-9e4a-4758-a175-5d3bafcfb4ef",
+      "target": "97c052f7-9681-4280-a2aa-c24f0db1b62f"
+    },
+    {
+      "id": "254d1933-c783-433b-8215-5368e1f2632c",
+      "type": "istar.AndRefinementLink",
+      "source": "5620b752-97ec-48e5-82b2-dce4858f3b0e",
+      "target": "ed6eb4be-d196-4326-abf2-1d88237f3fb6"
+    },
+    {
+      "id": "5e589bae-fecc-4f63-b7a4-bad502c16094",
+      "type": "istar.AndRefinementLink",
+      "source": "ce273edf-09a3-4bae-bbbb-6d3a7c134d65",
+      "target": "ed6eb4be-d196-4326-abf2-1d88237f3fb6"
+    },
+    {
+      "id": "d7d8df60-d053-4745-8a74-1c54561fe53c",
+      "type": "istar.OrRefinementLink",
+      "source": "3a10fc11-e929-4300-92ff-51adfcbb8ac7",
+      "target": "5620b752-97ec-48e5-82b2-dce4858f3b0e"
+    },
+    {
+      "id": "361c1ad3-7658-43fd-aa47-43979ce73b4f",
+      "type": "istar.OrRefinementLink",
+      "source": "bbe89794-c654-433c-bbe4-93354a036582",
+      "target": "5620b752-97ec-48e5-82b2-dce4858f3b0e"
+    },
+    {
+      "id": "7f0de4b6-853e-4a4b-aa01-ecbef90d6416",
+      "type": "istar.OrRefinementLink",
+      "source": "abdf8870-f6ac-4b64-a43a-c604211ca4bc",
+      "target": "ce273edf-09a3-4bae-bbbb-6d3a7c134d65"
+    },
+    {
+      "id": "ebd100b4-01c9-42fd-9fb4-5985de29708a",
+      "type": "istar.OrRefinementLink",
+      "source": "bace2531-e329-4ae6-a353-d713c6563df3",
+      "target": "ce273edf-09a3-4bae-bbbb-6d3a7c134d65"
+    },
+    {
+      "id": "3c58d0f8-8236-43d0-a24f-daee85ba82e8",
+      "type": "istar.OrRefinementLink",
+      "source": "4a79ad74-422f-4afb-9424-ce0d303d29f9",
+      "target": "129d3954-7fff-42de-84cd-52e4e016c30b"
+    },
+    {
+      "id": "d7a57ff1-3795-453b-a2b0-bcbbb7b455d1",
+      "type": "istar.OrRefinementLink",
+      "source": "e0553092-a5ce-492e-9773-5f532a34e723",
+      "target": "129d3954-7fff-42de-84cd-52e4e016c30b"
+    },
+    {
+      "id": "70537f2b-573e-4277-abb1-af711bbe625c",
+      "type": "istar.OrRefinementLink",
+      "source": "393dc440-db68-4746-a705-28638d04d76e",
+      "target": "563e3e3e-9ad2-4b9d-b3d3-6e9369a2c44d"
+    },
+    {
+      "id": "619d06c5-659b-41a9-b1ea-9f9829aff4b0",
+      "type": "istar.OrRefinementLink",
+      "source": "07b8845c-16d9-43cf-8492-dd33ad3130e9",
+      "target": "563e3e3e-9ad2-4b9d-b3d3-6e9369a2c44d"
+    },
+    {
+      "id": "d0b20847-e131-4ebd-95b9-d920390e01c2",
+      "type": "istar.OrRefinementLink",
+      "source": "723b9bb4-66df-49b3-9fe8-364f5a39f24e",
+      "target": "393dc440-db68-4746-a705-28638d04d76e"
+    },
+    {
+      "id": "505b13dd-6677-46ee-9a11-e8f159268c2a",
+      "type": "istar.OrRefinementLink",
+      "source": "46b16602-d157-4163-aef6-b5b082017fb4",
+      "target": "393dc440-db68-4746-a705-28638d04d76e"
+    },
+    {
+      "id": "d2c706e3-b745-4b14-98a2-be9b78db0510",
+      "type": "istar.OrRefinementLink",
+      "source": "efc75256-0d08-4341-93aa-3447ab4e229c",
+      "target": "393dc440-db68-4746-a705-28638d04d76e"
+    },
+    {
+      "id": "3765bc76-8762-4553-b72f-d1b6e5edb122",
+      "type": "istar.OrRefinementLink",
+      "source": "d3c6bb88-ef05-4adf-9ba8-b4a45efbeca3",
+      "target": "07b8845c-16d9-43cf-8492-dd33ad3130e9"
+    },
+    {
+      "id": "91a613e0-7a51-4d41-9533-5ea96af55e97",
+      "type": "istar.OrRefinementLink",
+      "source": "551fa5fe-0ee9-4961-ae20-bd77f2b9081d",
+      "target": "07b8845c-16d9-43cf-8492-dd33ad3130e9"
+    },
+    {
+      "id": "8cfd3ab0-4ed4-49c6-aef2-56dd7cab1ccd",
+      "type": "istar.OrRefinementLink",
+      "source": "c98f0e72-df13-4177-b628-2012e69c399b",
+      "target": "551fa5fe-0ee9-4961-ae20-bd77f2b9081d"
+    },
+    {
+      "id": "757686aa-64ef-468a-b6cb-73d918f61f1a",
+      "type": "istar.OrRefinementLink",
+      "source": "f7bd5fc1-3091-4185-a742-3efb99f6afc6",
+      "target": "551fa5fe-0ee9-4961-ae20-bd77f2b9081d"
+    },
+    {
+      "id": "20c0aa47-49ac-4f36-a0a4-ff4922340075",
+      "type": "istar.OrRefinementLink",
+      "source": "8923718e-e456-4a41-ae86-433397ae956d",
+      "target": "a0d44c62-de0e-4f50-a0e4-36be4dfe997c"
+    },
+    {
+      "id": "c4986266-9ebe-4762-99fe-f1a948e3e88c",
+      "type": "istar.OrRefinementLink",
+      "source": "30a2fedb-fb60-4ec1-9fb5-d5a1f740bd7c",
+      "target": "a0d44c62-de0e-4f50-a0e4-36be4dfe997c"
+    },
+    {
+      "id": "e0369956-443a-4129-a01f-99aa9750ae1a",
+      "type": "istar.OrRefinementLink",
+      "source": "bfccb195-3925-498e-bbad-5e320fbcc9ee",
+      "target": "a0d44c62-de0e-4f50-a0e4-36be4dfe997c"
+    },
+    {
+      "id": "25a99dab-17a0-4986-b4ff-8ec0050d3a33",
+      "type": "istar.OrRefinementLink",
+      "source": "e31e99b4-9149-46b2-95cf-92386bfb18f5",
+      "target": "d68aacff-748a-446a-ae96-4333aa372152"
+    },
+    {
+      "id": "243c304f-7918-40f9-a126-2c048c3d8fe7",
+      "type": "istar.OrRefinementLink",
+      "source": "21a5bc3b-edcf-4d37-bbb4-52688e0a0893",
+      "target": "d68aacff-748a-446a-ae96-4333aa372152"
+    },
+    {
+      "id": "2955ecae-7ec2-440d-9efb-3b9de0c52351",
+      "type": "istar.OrRefinementLink",
+      "source": "f65cd968-8844-4f77-99d9-f34b6355fa5c",
+      "target": "d68aacff-748a-446a-ae96-4333aa372152"
+    },
+    {
+      "id": "cb23408a-c71b-44e9-9b85-481bbe2fa597",
+      "type": "istar.OrRefinementLink",
+      "source": "00287cd1-affb-4566-b8d7-eab3c735510e",
+      "target": "f65cd968-8844-4f77-99d9-f34b6355fa5c"
+    },
+    {
+      "id": "cbafde3a-6c3f-4de6-bcc0-05a330d16e6a",
+      "type": "istar.OrRefinementLink",
+      "source": "6f686482-658d-4142-bf4a-ca50630dbf56",
+      "target": "f65cd968-8844-4f77-99d9-f34b6355fa5c"
+    },
+    {
+      "id": "3293eaf0-c05d-49cf-8ba5-7781ec8daf20",
+      "type": "istar.ContributionLink",
+      "source": "00287cd1-affb-4566-b8d7-eab3c735510e",
+      "target": "7f9b4484-a195-49f3-93d0-2f539d66163a",
+      "label": "break"
+    },
+    {
+      "id": "94b677ca-37b0-4fa6-bab9-e1be9298de96",
+      "type": "istar.ContributionLink",
+      "source": "6f686482-658d-4142-bf4a-ca50630dbf56",
+      "target": "7f9b4484-a195-49f3-93d0-2f539d66163a",
+      "label": "help"
+    },
+    {
+      "id": "5a775c80-51ac-420f-afc2-68afa1dbfd47",
+      "type": "istar.ContributionLink",
+      "source": "00287cd1-affb-4566-b8d7-eab3c735510e",
+      "target": "ebc01565-4b65-47cb-86e6-f02cda393d4c",
+      "label": "make"
+    },
+    {
+      "id": "ccdb435f-fdf0-4d01-a246-1be49c32dd25",
+      "type": "istar.ContributionLink",
+      "source": "6f686482-658d-4142-bf4a-ca50630dbf56",
+      "target": "ebc01565-4b65-47cb-86e6-f02cda393d4c",
+      "label": "hurt"
+    },
+    {
+      "id": "92263a07-da30-47fb-8cb5-b5fa25dcf6c3",
+      "type": "istar.OrRefinementLink",
+      "source": "b04e265f-e2b6-4c28-8160-eafc94ed2ad8",
+      "target": "d68aacff-748a-446a-ae96-4333aa372152"
+    },
+    {
+      "id": "0ced6757-d0cb-44e5-8121-832ba567bea3",
+      "type": "istar.OrRefinementLink",
+      "source": "59a2e3a9-d23e-4c10-a6fd-07c367e5dbaa",
+      "target": "b04e265f-e2b6-4c28-8160-eafc94ed2ad8"
+    },
+    {
+      "id": "a6c17a70-d4fe-4e21-975b-737f50ae093d",
+      "type": "istar.OrRefinementLink",
+      "source": "06659a10-9b6b-436c-9706-274c5af481a5",
+      "target": "b04e265f-e2b6-4c28-8160-eafc94ed2ad8"
+    },
+    {
+      "id": "98d05ba5-dfae-4614-8df8-bfa50e55df74",
+      "type": "istar.ContributionLink",
+      "source": "59a2e3a9-d23e-4c10-a6fd-07c367e5dbaa",
+      "target": "7f9b4484-a195-49f3-93d0-2f539d66163a",
+      "label": "hurt"
+    },
+    {
+      "id": "3cf60daa-1c9c-4f6e-a524-9c3206100666",
+      "type": "istar.ContributionLink",
+      "source": "59a2e3a9-d23e-4c10-a6fd-07c367e5dbaa",
+      "target": "ebc01565-4b65-47cb-86e6-f02cda393d4c",
+      "label": "make"
+    },
+    {
+      "id": "1e666fd6-9004-4062-a946-60cbbc7635ac",
+      "type": "istar.ContributionLink",
+      "source": "06659a10-9b6b-436c-9706-274c5af481a5",
+      "target": "7f9b4484-a195-49f3-93d0-2f539d66163a",
+      "label": "help"
+    },
+    {
+      "id": "3241699a-cf11-4549-90ad-046a7c6ff0dd",
+      "type": "istar.ContributionLink",
+      "source": "06659a10-9b6b-436c-9706-274c5af481a5",
+      "target": "ebc01565-4b65-47cb-86e6-f02cda393d4c",
+      "label": "hurt"
+    },
+    {
+      "id": "c427a747-8159-4955-9376-e558ba27d089",
+      "type": "istar.ContributionLink",
+      "source": "723b9bb4-66df-49b3-9fe8-364f5a39f24e",
+      "target": "6273b719-106f-404c-b6d2-3d9862b1a3dc",
+      "label": "break"
+    },
+    {
+      "id": "739cfb9f-19ab-4604-a1fc-17e9ca0e39b2",
+      "type": "istar.ContributionLink",
+      "source": "efc75256-0d08-4341-93aa-3447ab4e229c",
+      "target": "6273b719-106f-404c-b6d2-3d9862b1a3dc",
+      "label": "hurt"
+    },
+    {
+      "id": "cba54d8c-fa8f-481d-9028-8b7109d8d4cc",
+      "type": "istar.ContributionLink",
+      "source": "8923718e-e456-4a41-ae86-433397ae956d",
+      "target": "374c1dd4-1d86-4f85-b321-f6d26aa8c484",
+      "label": "break"
+    },
+    {
+      "id": "ca4cb33b-d8ee-4e96-b172-c7c641dbf051",
+      "type": "istar.ContributionLink",
+      "source": "30a2fedb-fb60-4ec1-9fb5-d5a1f740bd7c",
+      "target": "374c1dd4-1d86-4f85-b321-f6d26aa8c484",
+      "label": "break"
+    },
+    {
+      "id": "66debf4a-7214-485c-a815-4380130350e8",
+      "type": "istar.ContributionLink",
+      "source": "083dbc54-74dd-494c-a6f5-2c887bd766b9",
+      "target": "f59a79aa-3992-47c6-84fd-5214cd74ec2f",
+      "label": "break"
+    },
+    {
+      "id": "aecae592-9de8-4810-9ba0-4f390c934bbc",
+      "type": "istar.ContributionLink",
+      "source": "083dbc54-74dd-494c-a6f5-2c887bd766b9",
+      "target": "3a20904e-f5f8-4ecb-afb5-a86b0c1dc14a",
+      "label": "make"
+    },
+    {
+      "id": "266e4c88-bdd8-4114-9dfb-ee9d1a060b3b",
+      "type": "istar.ContributionLink",
+      "source": "7f98c371-12bc-43a8-bbaf-66344dfc50c1",
+      "target": "3a20904e-f5f8-4ecb-afb5-a86b0c1dc14a",
+      "label": "help"
+    },
+    {
+      "id": "8dfb29e9-2955-495c-adc6-15b5352f1daa",
+      "type": "istar.ContributionLink",
+      "source": "7f98c371-12bc-43a8-bbaf-66344dfc50c1",
+      "target": "f59a79aa-3992-47c6-84fd-5214cd74ec2f",
+      "label": "hurt"
+    },
+    {
+      "id": "fe4adc2a-2ee8-4597-a638-68866a300a9e",
+      "type": "istar.OrRefinementLink",
+      "source": "7f98c371-12bc-43a8-bbaf-66344dfc50c1",
+      "target": "d3c6bb88-ef05-4adf-9ba8-b4a45efbeca3"
+    },
+    {
+      "id": "b78f4c44-756f-4cb9-8d91-160a8412f6ca",
+      "type": "istar.OrRefinementLink",
+      "source": "083dbc54-74dd-494c-a6f5-2c887bd766b9",
+      "target": "d3c6bb88-ef05-4adf-9ba8-b4a45efbeca3"
+    }
+  ],
+  "display": {
+    "15585e04-cf29-43c5-8ae0-f824b1d5a468": {
+	 "backgroundColor": "#FA1805",
+      "width": 114.609375,
+      "height": 46.84375
+	 },
+    "efc75256-0d08-4341-93aa-3447ab4e229c": {
+	 "backgroundColor": "#FA1805",
+      "width": 116.609375,
+      "height": 44.84375
+	 },
+    "8923718e-e456-4a41-ae86-433397ae956d": {
+	 "backgroundColor": "#FA1805",
+      "width": 93.609375,
+      "height": 41.34375
+	 },
+    "d68aacff-748a-446a-ae96-4333aa372152": {
+	 "backgroundColor": "#D8FF22",
+      "width": 137.609375,
+      "height": 40.84375
+	 },
+    "e31e99b4-9149-46b2-95cf-92386bfb18f5": {
+	 "backgroundColor": "#D8FF22",
+      "width": 125.40625,
+      "height": 49.84375
+	 },
+    "21a5bc3b-edcf-4d37-bbb4-52688e0a0893": {
+	 "backgroundColor": "#FA1805",
+      "width": 116.40625,
+      "height": 53.84375
+	 },
+    "f65cd968-8844-4f77-99d9-f34b6355fa5c": {
+	 "backgroundColor": "#FA1805",
+      "width": 102.40625,
+      "height": 47.84375
+	 },
+    "78048858-93ae-4d8e-bd82-61cb3704f8ea": {
+      "vertices": [
+        {
+          "x": 759,
+          "y": 512
+        },
+        {
+          "x": 698,
+          "y": 543
+        }
+      ]
+	 },
+    "66debf4a-7214-485c-a815-4380130350e8": {
+      "vertices": [
+        {
+          "x": 486,
+          "y": 344
+        }
+      ]
+	 },
+"3a20904e-f5f8-4ecb-afb5-a86b0c1dc14a": {
+	 "backgroundColor": "#FFFFFF"
+},
+"2c6321f3-6f13-4d52-9f15-479dc07bbab0": {
+	 "backgroundColor": "#FA1805"
+},
+"d3c6bb88-ef05-4adf-9ba8-b4a45efbeca3": {
+	 "backgroundColor": "#FA1805"
+},
+"129d3954-7fff-42de-84cd-52e4e016c30b": {
+	 "backgroundColor": "#77FF12 "
+},
+"a0d44c62-de0e-4f50-a0e4-36be4dfe997c": {
+	 "backgroundColor": "#77FF12 "
+},
+"5e644b01-bc33-401c-a81e-69207a492107": {
+	 "backgroundColor": "#FA1805"
+},
+"393dc440-db68-4746-a705-28638d04d76e": {
+	 "backgroundColor": "#D8FF22"
+},
+"bbe89794-c654-433c-bbe4-93354a036582": {
+	 "backgroundColor": "#77FF12 "
+},
+"cd5d20a4-3601-4143-a33d-c11bd9056d8b": {
+	 "backgroundColor": "#77FF12 "
+},
+"bff43e72-944d-4116-9d07-797fc4ef3c69": {
+	 "backgroundColor": "#FA1805"
+},
+"6273b719-106f-404c-b6d2-3d9862b1a3dc": {
+	 "backgroundColor": "#FFFFFF"
+},
+"723b9bb4-66df-49b3-9fe8-364f5a39f24e": {
+	 "backgroundColor": "#FA1805"
+},
+"ce273edf-09a3-4bae-bbbb-6d3a7c134d65": {
+	 "backgroundColor": "#77FF12 "
+},
+"9b924a6e-6538-4a2b-96c4-2e4c8531fd83": {
+	 "backgroundColor": "#77FF12 "
+},
+"23732aad-48a7-473c-a6da-4110bead132c": {
+	 "backgroundColor": "#FA1805"
+},
+"b9dc2fc7-ccb1-40f6-9a02-d8721b406eed": {
+	 "backgroundColor": "#D8FF22"
+},
+"bace2531-e329-4ae6-a353-d713c6563df3": {
+	 "backgroundColor": "#77FF12 "
+},
+"608a21d6-18c7-4a8b-ab17-81e1ae3f0a82": {
+	 "backgroundColor": "#FA1805"
+},
+"87c147df-8faf-4e89-8d58-13129c46606f": {
+	 "backgroundColor": "#FA1805"
+},
+"5620b752-97ec-48e5-82b2-dce4858f3b0e": {
+	 "backgroundColor": "#77FF12 "
+},
+"7f98c371-12bc-43a8-bbaf-66344dfc50c1": {
+	 "backgroundColor": "#FA1805"
+},
+"59a2e3a9-d23e-4c10-a6fd-07c367e5dbaa": {
+	 "backgroundColor": "#D8FF22"
+},
+"0b5cea61-ee71-434a-a70f-e4a647c9e39c": {
+	 "backgroundColor": "#FA1805"
+},
+"cb69a1c6-9826-487e-9588-e04cebcbda55": {
+	 "backgroundColor": "#77FF12 "
+},
+"abdf8870-f6ac-4b64-a43a-c604211ca4bc": {
+	 "backgroundColor": "#77FF12 "
+},
+"d8513d22-0e8b-44ba-badc-eb546b455ed0": {
+	 "backgroundColor": "#F5FF9F"
+},
+"ebc01565-4b65-47cb-86e6-f02cda393d4c": {
+	 "backgroundColor": "#F5FF9F"
+},
+"947d550f-7748-44d4-a6f1-cb3643708239": {
+	 "backgroundColor": "#FA1805"
+},
+"b04e265f-e2b6-4c28-8160-eafc94ed2ad8": {
+	 "backgroundColor": "#D8FF22"
+},
+"ae703b6c-7b76-4bb8-9f78-20baea6b1e19": {
+	 "backgroundColor": "#FA1805"
+},
+"f74a4e17-8098-42b6-b059-80a18fc37a9c": {
+	 "backgroundColor": "#FA1805"
+},
+"7f9b4484-a195-49f3-93d0-2f539d66163a": {
+	 "backgroundColor": "#FF762E"
+},
+"f59a79aa-3992-47c6-84fd-5214cd74ec2f": {
+	 "backgroundColor": "#FFFFFF"
+},
+"a56767a1-fc07-4702-9d70-626e524199df": {
+	 "backgroundColor": "#77FF12 "
+},
+"00287cd1-affb-4566-b8d7-eab3c735510e": {
+	 "backgroundColor": "#FA1805"
+},
+"c98f0e72-df13-4177-b628-2012e69c399b": {
+	 "backgroundColor": "#FA1805"
+},
+"374c1dd4-1d86-4f85-b321-f6d26aa8c484": {
+	 "backgroundColor": "#FFFFFF"
+},
+"be5f84a1-914b-4e50-9d4a-ba909c8c4ae5": {
+	 "backgroundColor": "#77FF12 "
+},
+"ed6eb4be-d196-4326-abf2-1d88237f3fb6": {
+	 "backgroundColor": "#77FF12 "
+},
+"e0553092-a5ce-492e-9773-5f532a34e723": {
+	 "backgroundColor": "#77FF12 "
+},
+"65b80b11-c84b-4409-a0f0-ddbc9369de93": {
+	 "backgroundColor": "#77FF12 "
+},
+"3295130e-698b-4dc7-b9c8-480c61e5b6a3": {
+	 "backgroundColor": "#F5FF9F"
+},
+"3a10fc11-e929-4300-92ff-51adfcbb8ac7": {
+	 "backgroundColor": "#FA1805"
+},
+"551fa5fe-0ee9-4961-ae20-bd77f2b9081d": {
+	 "backgroundColor": "#FA1805"
+},
+"6d3c786a-9e4a-4758-a175-5d3bafcfb4ef": {
+	 "backgroundColor": "#77FF12 "
+},
+"20397991-cf8d-451d-8b59-a76aa8feb6fe": {
+	 "backgroundColor": "#FA1805"
+},
+"5992dd4e-e5a9-4c0c-bbfe-a86390122de5": {
+	 "backgroundColor": "#FA1805"
+},
+"07b8845c-16d9-43cf-8492-dd33ad3130e9": {
+	 "backgroundColor": "#FA1805"
+},
+"0790baa2-d837-4820-8ad5-62c37811714d": {
+	 "backgroundColor": "#FA1805"
+},
+"2ccb3123-45ee-4631-8478-22d45677308d": {
+	 "backgroundColor": "#FA1805"
+},
+"b289a99e-d585-474c-9094-8aa92dd62d37": {
+	 "backgroundColor": "#FA1805"
+},
+"4a79ad74-422f-4afb-9424-ce0d303d29f9": {
+	 "backgroundColor": "#77FF12 "
+},
+"b673c2d2-c8d2-4a16-86bd-29a1a28c4c55": {
+	 "backgroundColor": "#FA1805"
+},
+"e393ddcd-0c22-4fa7-ad5c-7f1b4e0303d6": {
+	 "backgroundColor": "#77FF12 "
+},
+"6f686482-658d-4142-bf4a-ca50630dbf56": {
+	 "backgroundColor": "#FA1805"
+},
+"22fbd12a-3fee-4ef9-bbf7-9e07698e216e": {
+	 "backgroundColor": "#D8FF22"
+},
+"d3dd3f30-a296-4059-8bf1-8238c26ccb1e": {
+	 "backgroundColor": "#FA1805"
+},
+"f7bd5fc1-3091-4185-a742-3efb99f6afc6": {
+	 "backgroundColor": "#FA1805"
+},
+"2013f8fe-02ce-4167-bbb1-2f00940e6cd2": {
+	 "backgroundColor": "#77FF12 "
+},
+"8d537bae-88e2-4d52-a99c-92d90e17f861": {
+	 "backgroundColor": "#77FF12 "
+},
+"46b16602-d157-4163-aef6-b5b082017fb4": {
+	 "backgroundColor": "#D8FF22"
+},
+"30a2fedb-fb60-4ec1-9fb5-d5a1f740bd7c": {
+	 "backgroundColor": "#FA1805"
+},
+"e5b97c63-1ebe-48fc-b386-79de8af6b599": {
+	 "backgroundColor": "#D8FF22"
+},
+"e0fd31a1-e67b-4297-a5f5-6d955d3a720e": {
+	 "backgroundColor": "#FA1805"
+},
+"a58da29b-30fc-4c67-8508-c0df07f2a8d4": {
+	 "backgroundColor": "#FA1805"
+},
+"06659a10-9b6b-436c-9706-274c5af481a5": {
+	 "backgroundColor": "#FA1805"
+},
+"ecd46de9-52f1-40dd-92a4-6f91ac7c3f25": {
+	 "backgroundColor": "#77FF12 "
+},
+"2d54a2b3-01d9-49a4-b678-7e3ec01c674c": {
+	 "backgroundColor": "#D8FF22"
+},
+"bfccb195-3925-498e-bbad-5e320fbcc9ee": {
+	 "backgroundColor": "#77FF12 "
+},
+"b20a4939-412e-4c79-9c68-187a617ed18d": {
+	 "backgroundColor": "#FA1805"
+},
+"563e3e3e-9ad2-4b9d-b3d3-6e9369a2c44d": {
+	 "backgroundColor": "#D8FF22"
+},
+"97c052f7-9681-4280-a2aa-c24f0db1b62f": {
+	 "backgroundColor": "#77FF12 "
+},
+"083dbc54-74dd-494c-a6f5-2c887bd766b9": {
+	 "backgroundColor": "#FA1805"
+}
+},
+  "tool": "pistar.2.1.0",
+  "istar": "2.0",
+  "saveDate": "Wed, 02 Dec 2026 11:41:38 GMT",
+  "diagram": {
+    "width": 1224,
+    "height": 1198,
+    "name": "Welcome Model",
+    "customProperties": {
+      "Description": "Welcome to the piStar tool version 2.1.0, released on November, 2021! This model describes some of the recent improvements in the tool. Click on the purple elements for further info.\n\nFor help using this tool, please check the Help menu above"
+    }
+  }
+}
+
